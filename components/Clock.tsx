@@ -19,7 +19,7 @@ export default function Clock({ className = 'caption clock' }: { className?: str
   const late = t.h >= 18 || t.h < 4;
   return (
     <span className={className}>
-      SEOUL {t.hm}: {late ? "CHIMAEK O'CLOCK" : 'TOO EARLY FOR CHIMAEK'}
+      SEOUL {t.hm}, {late ? "CHIMAEK O'CLOCK" : 'TOO EARLY FOR CHIMAEK'}
     </span>
   );
 }
