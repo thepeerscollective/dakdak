@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Clock from './Clock';
+import Lang from './Lang';
 import { useBook } from '@/lib/state';
 import { openStatus } from '@/lib/data';
 
@@ -62,6 +63,7 @@ export default function Nav() {
           <button className="toggle" aria-label="open menu" aria-expanded={board} onClick={() => setBoard(true)}>
             <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden><path d="M0 1h20M0 7h20M0 13h20" stroke="#0b0a09" strokeWidth="2" /></svg>
           </button>
+          <Lang />
           <div className="pills">
             <Link href="/menu/" className="btn rice menu-pill">MENU</Link>
             <button className="btn fill" onClick={() => setOpen(true)}>BOOK</button>
@@ -92,7 +94,7 @@ export default function Nav() {
           </ol>
           <div style={{ marginTop: 32, display: 'flex', alignItems: 'center', gap: 16 }}>
             <span className={`hangul ${status?.open ? 'acc glow' : 'muted'}`} style={{ fontSize: 32 }}>영업중</span>
-            <span className="caption">{status ? (status.open ? `OPEN · TILL ${status.until}` : `CLOSED · BACK ${status.next}`) : ''}</span>
+            <span className="caption">{status ? (status.open ? `OPEN TILL ${status.until}` : `CLOSED, BACK ${status.next}`) : ''}</span>
           </div>
           <a className="wide acc" href="https://instagram.com/" style={{ marginTop: 20, fontSize: 20 }}>@DAKDAK.PARIS</a>
         </div>

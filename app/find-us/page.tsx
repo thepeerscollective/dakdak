@@ -33,13 +33,13 @@ export default function FindUs() {
             <span className={`hangul ${st?.open ? 'acc glow' : 'muted'}`}>영업중</span>
           </div>
           <p className="caption acc" style={{ marginTop: 24, fontSize: 15 }}>{st ? (st.open ? 'OPEN NOW' : 'CLOSED NOW') : ' '}</p>
-          <p className="caption muted" style={{ marginTop: 8 }}>{st ? (st.open ? `KITCHEN TILL ${st.until === '02:00' ? '01:30' : st.until} · BAR TILL ${st.until}` : `BACK ${(st.next ?? "").toUpperCase()}`) : ' '}</p>
+          <p className="caption muted" style={{ marginTop: 8 }}>{st ? (st.open ? `KITCHEN TILL ${st.until === '02:00' ? '01:30' : st.until}, BAR TILL ${st.until}` : `BACK ${(st.next ?? "").toUpperCase()}`) : ' '}</p>
           <div className="slot shop"><img src={img('extra-shopfront.webp')} alt="the shopfront at night, people eating at the window ledge" width={1122} height={1402} loading="lazy" /></div>
         </div>
         <div>
           <h1 className="statement acc">8 RUE<br />DU COQ</h1>
           <p className="wide acc" style={{ marginTop: 24 }}>PARIS 10</p>
-          <p className="body" style={{ marginTop: 18 }}>M° château-landon (line 7), 2 min · gare de l’est, 6 min on foot · vélib on the corner.</p>
+          <p className="body" style={{ marginTop: 18 }}>M° château-landon (line 7), 2 min. gare de l’est, 6 min on foot. vélib on the corner.</p>
           <div style={{ display: 'flex', gap: 12, marginTop: 26, flexWrap: 'wrap' }}>
             <a className="btn fill" href="https://www.openstreetmap.org/?mlat=48.8790&mlon=2.3610#map=17/48.8790/2.3610" target="_blank" rel="noreferrer">DIRECTIONS ↗</a>
             <button className="btn" onClick={copy}>COPY ADDRESS</button>

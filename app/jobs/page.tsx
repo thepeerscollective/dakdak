@@ -4,15 +4,15 @@ import { Poster } from '@/components/bits';
 import { img } from '@/lib/data';
 
 const ROLES = [
-  { role: 'FRY COOK', hours: 'THU–SAT · 17:00–01:30', desc: 'you run the fryer and the glaze station. double fry, timing, sauces by heart. we train you, nobody starts alone.', torn: [3, 5, 1] },
-  { role: 'FLOOR', hours: 'WED–SUN · 18:00–00:00', desc: 'tables, rounds, the board. you know the menu numbers and you can say no to a sixth soju nicely.', torn: [0, 2, 4, 5] },
-  { role: 'BAR', hours: 'THU–SAT · 19:00–02:30', desc: 'soju, somaek towers, makgeolli, the playlist. ID checks at pick-up too.', torn: [1, 2, 3, 5, 0] },
+  { role: 'FRY COOK', hours: 'THU–SAT, 17:00–01:30', desc: 'you run the fryer and the glaze station. double fry, timing, sauces by heart. we train you, nobody starts alone.', torn: [3, 5, 1] },
+  { role: 'FLOOR', hours: 'WED–SUN, 18:00–00:00', desc: 'tables, rounds, the board. you know the menu numbers and you can say no to a sixth soju nicely.', torn: [0, 2, 4, 5] },
+  { role: 'BAR', hours: 'THU–SAT, 19:00–02:30', desc: 'soju, somaek towers, makgeolli, the playlist. ID checks at pick-up too.', torn: [1, 2, 3, 5, 0] },
 ];
 const PERKS = ['staff meal every shift. yes, the wings.', 'tips split evenly, kitchen included.', 'two full weekends off a month.', 'taxi home after 1am, on us.', 'sauce training. nobody starts on the fryer alone.', 'a real contract, paid on the 1st.'];
 
 export default function Jobs() {
-  const [role, setRole] = useState('FRY COOK');
-  const [nights, setNights] = useState<string[]>(['THU', 'FRI', 'SAT']);
+  const [role, setRole] = useState('');
+  const [nights, setNights] = useState<string[]>([]);
   const [sauce, setSauce] = useState('');
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState<Record<string, string>>({});
@@ -104,7 +104,7 @@ export default function Jobs() {
               <label className="field"><span className="label">experience, in a few lines</span><textarea name="exp" /></label>
               <label className="field drop">
                 <span className="label">cv (optional)</span>
-                <span className="dropzone desc">{file || 'drop a pdf or click to choose · max 5 mb'}</span>
+                <span className="dropzone desc">{file || 'drop a pdf or click to choose, max 5 mb'}</span>
                 <input type="file" accept=".pdf,.doc,.docx" className="sr" onChange={(e) => setFile(e.target.files?.[0]?.name ?? '')} />
               </label>
               <fieldset>
@@ -113,7 +113,7 @@ export default function Jobs() {
                   {['SOY GARLIC', 'YANGNYEOM', 'SNOW CHEESE', 'PLAIN CRUNCH'].map((s) => <button type="button" key={s} role="radio" aria-checked={sauce === s} className="chip" onClick={() => setSauce(s)}>{s}</button>)}
                 </div>
               </fieldset>
-              <label className="check"><input type="checkbox" defaultChecked /> keep my application for 6 months in case a spot opens. then it’s deleted.</label>
+              <label className="check"><input type="checkbox" /> keep my application for 6 months in case a spot opens. then it’s deleted.</label>
               <div><button className="btn fill">SEND APPLICATION</button></div>
             </form>
           )}

@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { img } from '@/lib/data';
 
 const PACKS = [
-  { n: '01', name: 'ROUND ONE', pax: 'UP TO 12 · THE BACK TABLE', price: '35€ PP', inc: ['banban for the table', 'two small plates each', 'a soju tower per four', '2 hours, any night'], admit: 'ADMIT 12' },
-  { n: '02', name: 'THE WHOLE COQ', pax: 'UP TO 30 · HALF THE ROOM', price: '45€ PP', inc: ['whole birds, all three sauces', 'small plates going round', 'soju + makgeolli included', 'your playlist on the speaker'], admit: 'ADMIT 30' },
-  { n: '03', name: 'TAKEOVER', pax: 'UP TO 70 · THE WHOLE PLACE', price: 'FROM 3 500€', inc: ['everything on the board', 'open bar, you set the cap', 'the photo booth, unlimited strips', 'till 2am, your name on the sign'], admit: 'ADMIT 70' },
+  { n: '01', name: 'ROUND ONE', pax: 'UP TO 12, THE BACK TABLE', price: '35€ PP', inc: ['banban for the table', 'two small plates each', 'a soju tower per four', '2 hours, any night'], admit: 'ADMIT 12' },
+  { n: '02', name: 'THE WHOLE COQ', pax: 'UP TO 30, HALF THE ROOM', price: '45€ PP', inc: ['whole birds, all three sauces', 'small plates going round', 'soju + makgeolli included', 'your playlist on the speaker'], admit: 'ADMIT 30' },
+  { n: '03', name: 'TAKEOVER', pax: 'UP TO 70, THE WHOLE PLACE', price: 'FROM 3 500€', inc: ['everything on the board', 'open bar, you set the cap', 'the photo booth, unlimited strips', 'till 2am, your name on the sign'], admit: 'ADMIT 70' },
 ];
 
 export default function Parties() {
-  const [people, setPeople] = useState(24);
-  const [pack, setPack] = useState('THE WHOLE COQ');
+  const [people, setPeople] = useState(0);
+  const [pack, setPack] = useState('');
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState<Record<string, string>>({});
   const boxes = Math.ceil(people / 2);
@@ -71,12 +71,12 @@ export default function Parties() {
         <div className="board calc">
           <span className="caption">HOW MANY PEOPLE</span>
           <div className="calc-row">
-            <button className="arrow" onClick={() => setPeople(Math.max(4, people - 2))} aria-label="fewer people">–</button>
+            <button className="arrow" onClick={() => setPeople(Math.max(0, people - 2))} aria-label="fewer people">–</button>
             <output className="dot acc glow" style={{ fontSize: 80, minWidth: 130, textAlign: 'center' }} aria-live="polite">{people}</output>
-            <button className="arrow" onClick={() => setPeople(Math.min(200, people + 2))} aria-label="more people">+</button>
+            <button className="arrow" onClick={() => setPeople(Math.min(200, Math.max(4, people + 2)))} aria-label="more people">+</button>
             <span className="wide rice" style={{ fontSize: 'clamp(20px,2.5vw,34px)' }}>= {boxes} BOXES</span>
           </div>
-          <p className="desc">{banban} banban · {soy} soy garlic · {cheese} snow cheese<br />+ kimchi fries and pickled radish for everyone</p>
+          <p className="desc">{banban} banban, {soy} soy garlic, {cheese} snow cheese<br />+ kimchi fries and pickled radish for everyone</p>
           <div className="calc-foot">
             <span className="wide acc" style={{ fontSize: 22 }}>ABOUT {est}€</span>
             <button className="btn fill sm" onClick={() => choose('CATERING')}>GET A QUOTE</button>
@@ -92,7 +92,7 @@ export default function Parties() {
         {sent ? (
           <div className="board" style={{ padding: 32 }} role="status">
             <p className="wide acc" style={{ fontSize: 28 }}>GOT IT.</p>
-            <p className="body" style={{ marginTop: 12 }}>we’ll be in touch within a day about {pack.toLowerCase()}. (demo: nothing was sent.)</p>
+            <p className="body" style={{ marginTop: 12 }}>we’ll be in touch within a day about {pack ? pack.toLowerCase() : 'your party'}. (demo: nothing was sent.)</p>
           </div>
         ) : (
           <form onSubmit={submit} noValidate style={{ display: 'grid', gap: 18 }}>

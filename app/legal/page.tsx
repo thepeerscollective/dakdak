@@ -9,7 +9,7 @@ const S = [
   ['COOKIES', 'no tracking cookies, no analytics, so no banner.'],
   ['ALLERGENS', 'the full allergen table would be at the counter and on request. the fryer is shared, so nothing could be promised free from gluten, peanut, sesame, soy, egg or milk traces.'],
   ['ALCOHOL', 'sale of alcohol to under-18s is prohibited. l’abus d’alcool est dangereux pour la santé, à consommer avec modération.'],
-  ['CREDITS', 'design + build · karina beers, the peers collective. images · ai generated for the concept. type · black han sans, doto, antonio, krona one, inter (all open source).'],
+  ['CREDITS', 'design and build: karina beers, the peers collective. images: ai generated for the concept. type: black han sans, doto, antonio, krona one, inter (all open source).'],
 ];
 
 export default function Legal() {

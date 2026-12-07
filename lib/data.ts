@@ -10,9 +10,9 @@ export const INSTAGRAM = 'https://instagram.com/';
 export type Sauce = 'fry-oil' | 'soy-garlic' | 'yangnyeom' | 'snow-cheese';
 
 export const SAUCES: { id: Exclude<Sauce, 'fry-oil'>; name: string; lines: string[]; note: string }[] = [
-  { id: 'soy-garlic', name: 'soy garlic', lines: ['SOY', 'GARLIC'], note: 'sweet · salty · sticky' },
-  { id: 'yangnyeom', name: 'yangnyeom', lines: ['YANGNYEOM'], note: 'sweet heat · the classic' },
-  { id: 'snow-cheese', name: 'snow cheese', lines: ['SNOW', 'CHEESE'], note: 'powdered · a bit stupid' },
+  { id: 'soy-garlic', name: 'soy garlic', lines: ['SOY', 'GARLIC'], note: 'sweet, salty, sticky' },
+  { id: 'yangnyeom', name: 'yangnyeom', lines: ['YANGNYEOM'], note: 'sweet heat, the classic' },
+  { id: 'snow-cheese', name: 'snow cheese', lines: ['SNOW', 'CHEESE'], note: 'powdered, a bit stupid' },
 ];
 
 export type Dish = {
@@ -77,15 +77,7 @@ export const BOOTH = [
 ] as const;
 
 // 0 = sunday. times in minutes from midnight, close past midnight = > 1440
-export const HOURS: { day: string; open?: number; close?: number }[] = [
-  { day: 'SUN', open: 18 * 60, close: 23 * 60 + 30 },
-  { day: 'MON' },
-  { day: 'TUE' },
-  { day: 'WED', open: 18 * 60, close: 23 * 60 + 30 },
-  { day: 'THU', open: 18 * 60, close: 26 * 60 },
-  { day: 'FRI', open: 18 * 60, close: 26 * 60 },
-  { day: 'SAT', open: 18 * 60, close: 26 * 60 },
-];
+export const HOURS: { day: string; open?: number; close?: number }[] = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day) => ({ day, open: 18 * 60, close: 26 * 60 })); // every night 18:00–02:00
 
 export const fmt = (m: number) => {
   const mm = m % 1440;

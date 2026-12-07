@@ -25,14 +25,14 @@ function nextOpenDays(n = 5) {
 export default function BookSheet() {
   const { open, setOpen } = useBook();
   const days = useMemo(nextOpenDays, []);
-  const [people, setPeople] = useState('2');
-  const [day, setDay] = useState(days[1]?.key ?? '');
-  const [round, setRound] = useState<'19:00' | '21:30'>('21:30');
+  const [people, setPeople] = useState('');
+  const [day, setDay] = useState('');
+  const [round, setRound] = useState<'' | '19:00' | '21:30'>('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
-  const [wait, setWait] = useState(true);
+  const [wait, setWait] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState<null | { table: string }>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -68,6 +68,9 @@ export default function BookSheet() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const er: Record<string, string> = {};
+    if (!people) er.people = 'how many of you?';
+    if (!day) er.day = 'pick a night';
+    if (!round) er.round = 'pick a round';
     if (!name.trim()) er.name = 'we need a name for the table';
     if (phone.replace(/\D/g, '').length < 8) er.phone = 'a phone number, so we can text you';
     if (chosen?.full && !wait) er.day = 'that night is full. tick the waitlist or pick another day';
@@ -88,6 +91,7 @@ export default function BookSheet() {
 
             <fieldset style={{ marginTop: 26 }}>
               <legend className="label">people</legend>
+              {errors.people && <p className="err" style={{ color: '#ff8b80', fontSize: 14, margin: '0 0 6px' }}>{errors.people}</p>}
               <div className="chips" role="radiogroup" aria-label="people">
                 {['1', '2', '3', '4', '5', '6', '7', '8+'].map((p) => (
                   <button type="button" key={p} role="radio" aria-checked={people === p} className="chip round" onClick={() => setPeople(p)}>{p}</button>
@@ -104,12 +108,13 @@ export default function BookSheet() {
                   </button>
                 ))}
               </div>
-              <p className="desc muted" style={{ fontSize: 14 }}>closed mon + tue.{days.find((d) => d.full) ? ` ${days.find((d) => d.full)!.date.toLowerCase()} is full, join the waitlist.` : ''}</p>
+              <p className="desc muted" style={{ fontSize: 14 }}>every night 18:00–02:00.{days.find((d) => d.full) ? ` ${days.find((d) => d.full)!.date.toLowerCase()} is full, join the waitlist.` : ''}</p>
               {errors.day && <p className="err" style={{ color: '#ff8b80', fontSize: 14, margin: 0 }}>{errors.day}</p>}
             </fieldset>
 
             <fieldset style={{ marginTop: 18 }}>
               <legend className="label">round</legend>
+              {errors.round && <p className="err" style={{ color: '#ff8b80', fontSize: 14, margin: '0 0 6px' }}>{errors.round}</p>}
               <div className="rounds" role="radiogroup" aria-label="round">
                 {(['19:00', '21:30'] as const).map((r, i) => (
                   <button type="button" key={r} role="radio" aria-checked={round === r} className="round-card" onClick={() => setRound(r)}>
@@ -133,7 +138,7 @@ export default function BookSheet() {
             </div>
 
             <button className="btn fill block" style={{ marginTop: 24 }}>
-              CONFIRM · {chosen?.label} · {round} · {people}
+              {people && chosen && round ? `CONFIRM: ${chosen.label}, ${round}, ${people}` : 'CONFIRM'}
             </button>
             <p className="desc muted" style={{ fontSize: 13, marginTop: 14 }}>no deposit for up to 6. can’t make it? cancel by text so someone else gets the wings. this is a demo, nothing is booked.</p>
           </form>
@@ -150,14 +155,14 @@ export default function BookSheet() {
                   <div className="dot" style={{ fontSize: 110, lineHeight: 1 }}>{chosen?.full ? '--' : done.table}</div>
                 </div>
                 <div className="caption" style={{ lineHeight: 1.9 }}>
-                  {chosen?.date}<br />{round} · {round === '19:00' ? 'ROUND ONE' : 'ROUND TWO'}<br />{people} {people === '1' ? 'PERSON' : 'PEOPLE'}<br />{name.toUpperCase()}
+                  {chosen?.date}<br />{round}, {round === '19:00' ? 'ROUND ONE' : 'ROUND TWO'}<br />{people} {people === '1' ? 'PERSON' : 'PEOPLE'}<br />{name.toUpperCase()}
                 </div>
               </div>
               <div style={{ borderTop: '1px dashed var(--ink)', marginTop: 18, paddingTop: 12, fontSize: 14 }}>
                 {chosen?.full ? 'you’re on the waitlist. we text the moment a table frees up.' : `you keep the table till ${round === '19:00' ? '21:00' : '23:30'}.`}
               </div>
             </div>
-            <a className="btn fill block" style={{ marginTop: 22 }} href={`data:text/calendar;charset=utf8,${encodeURIComponent(`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:DAKDAK · table for ${people}\nLOCATION:8 rue du coq, 75010 paris\nDTSTART:${(chosen?.key ?? '').replace(/-/g, '')}T${round.replace(':', '')}00\nEND:VEVENT\nEND:VCALENDAR`)}`} download="dakdak.ics">ADD TO CALENDAR</a>
+            <a className="btn fill block" style={{ marginTop: 22 }} href={`data:text/calendar;charset=utf8,${encodeURIComponent(`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:DAKDAK, table for ${people}\nLOCATION:8 rue du coq, 75010 paris\nDTSTART:${(chosen?.key ?? '').replace(/-/g, '')}T${round.replace(':', '')}00\nEND:VEVENT\nEND:VCALENDAR`)}`} download="dakdak.ics">ADD TO CALENDAR</a>
             <button className="btn block" style={{ marginTop: 12 }} onClick={() => setDone(null)}>CHANGE OR CANCEL</button>
             <p className="desc muted" style={{ fontSize: 13, marginTop: 14 }}>we’d also text this. reply C to cancel.</p>
           </div>

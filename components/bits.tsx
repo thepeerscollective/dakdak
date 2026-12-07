@@ -85,7 +85,7 @@ export function Booth({ date }: { date?: string }) {
               {flash === i && <span className="flash" aria-hidden />}
             </div>
           ))}
-          <figcaption className="caption">DAKDAK · {d}</figcaption>
+          <figcaption className="caption">DAKDAK, {d}</figcaption>
         </figure>
       ))}
     </div>
@@ -99,12 +99,12 @@ export function Poster({ role, hours, desc, tabs = 6, torn = [2], onTear, home =
   const tear = (i: number) => {
     setGone((g) => [...g, i]);
     if (onTear) onTear(role);
-    else window.location.href = `mailto:jobs@dakdak.fr?subject=${encodeURIComponent('staff wanted · ' + role.toLowerCase())}`;
+    else window.location.href = `mailto:jobs@dakdak.fr?subject=${encodeURIComponent('staff wanted: ' + role.toLowerCase())}`;
   };
   return (
     <article className="poster paper">
       <span className="tape" aria-hidden />
-      <p className="caption" style={{ margin: 0 }}>STAFF WANTED · <span className="hangul">직원 구함</span></p>
+      <p className="caption" style={{ margin: 0 }}>STAFF WANTED <span className="hangul">직원 구함</span></p>
       <h3 className={home ? 'tile' : 'statement'} style={{ margin: '14px 0 0' }}>{role}</h3>
       {hours && <p className="caption" style={{ margin: '18px 0 0' }}>{hours}</p>}
       <p className="desc" style={{ color: 'var(--ink)', marginTop: 12 }}>{desc}</p>
@@ -115,7 +115,7 @@ export function Poster({ role, hours, desc, tabs = 6, torn = [2], onTear, home =
             <span key={i} className="tab torn" aria-hidden />
           ) : (
             <button key={i} className="tab" onClick={() => tear(i)} aria-label={`apply for ${role.toLowerCase()}`}>
-              <span>{home ? 'JOBS@DAKDAK.FR' : `APPLY · ${role}`}</span>
+              <span>{home ? 'JOBS@DAKDAK.FR' : `APPLY: ${role}`}</span>
             </button>
           )
         )}

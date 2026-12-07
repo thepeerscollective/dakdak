@@ -25,8 +25,7 @@ export default function Slider({ slides }: { slides: Dish[] }) {
           <figure key={s.num} className="slide slot" aria-label={`${k + 1} of ${slides.length}`}>
             <img src={img(s.img)} alt={s.name} loading="lazy" width={800} height={800} />
             <figcaption>
-              <span className="dot acc">{s.num}</span>
-              <span className="cond">{s.name}</span>
+                            <span className="cond">{s.name}</span>
             </figcaption>
           </figure>
         ))}

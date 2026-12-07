@@ -6,6 +6,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/krona-one/400.css';
 import './globals.css';
+import { LANG_BOOT } from '@/components/Lang';
 import './pages.css';
 import { Providers } from '@/lib/state';
 import Nav from '@/components/Nav';
@@ -15,10 +16,10 @@ import { BASE } from '@/lib/data';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepeerscollective.github.io'),
-  title: { default: 'DAKDAK · korean fried chicken + soju bar, paris 10', template: '%s · DAKDAK' },
-  description: 'korean fried chicken, cold soju and too much gochujang. 8 rue du coq, paris 10. open till 2am.',
+  title: { default: 'DAKDAK | korean fried chicken + soju bar, paris 10', template: '%s | DAKDAK' },
+  description: 'korean fried chicken, cold soju and too much gochujang. 8 rue du coq, paris 10. open every night till 2am.',
   icons: { icon: `${BASE}/favicon.svg` },
-  openGraph: { title: 'DAKDAK · 닭닭', description: 'korean fried chicken + soju bar, paris 10. open till 2am.', images: [`${BASE}/og.jpg`] },
+  openGraph: { title: 'DAKDAK | 닭닭', description: 'korean fried chicken + soju bar, paris 10. open every night till 2am.', images: [`${BASE}/og.jpg`] },
 };
 export const viewport: Viewport = { themeColor: '#0b0a09', width: 'device-width', initialScale: 1 };
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-sauce="fry-oil" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT }} />
         <script dangerouslySetInnerHTML={{ __html: sauceBoot }} />
       </head>
       <body>

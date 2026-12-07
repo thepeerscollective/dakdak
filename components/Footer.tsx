@@ -32,8 +32,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="small">
-          <Link href="/legal/">legal notice · privacy · allergens</Link>
-          <span>design · karina beers · the peers collective</span>
+          <Link href="/legal/">legal notice, privacy, allergens</Link>
+          <span>design: karina beers, the peers collective</span>
         </div>
       </div>
     </footer>

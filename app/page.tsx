@@ -15,19 +15,19 @@ export default function Home() {
           <h1 className="sign hangul acc glow" aria-label="dakdak">
             <span aria-hidden>닭닭</span>
           </h1>
-          <p className="caption rice reading">(DAK DAK · CHICKEN CHICKEN)</p>
+          <p className="caption rice reading">(DAK DAK, CHICKEN CHICKEN)</p>
           <img className="drumstick" src={img('home-drumstick.webp')} alt="" width={900} height={675} />
         </div>
         <div className="hero-side">
           <NowServing />
-          <p className="wide acc" style={{ fontSize: 'clamp(32px,3.75vw,54px)', marginTop: 34 }}>DAKDAK</p>
-          <p className="body" style={{ fontSize: 18, marginTop: 14 }}>korean fried chicken, cold soju and too much gochujang. open till 2am.</p>
-          <div style={{ display: 'flex', gap: 12, marginTop: 26, flexWrap: 'wrap' }}>
+          <p className="wide acc hero-name" style={{ fontSize: 'clamp(32px,3.75vw,54px)', marginTop: 34 }}>DAKDAK</p>
+          <p className="body" style={{ fontSize: 18, marginTop: 14 }}>korean fried chicken, cold soju and too much gochujang. open every night till 2am.</p>
+          <div className="hero-cta" style={{ display: 'flex', gap: 12, marginTop: 26, flexWrap: 'wrap' }}>
             <Link className="btn fill" href="/order/">ORDER PICK-UP</Link>
             <BookButton className="btn">BOOK</BookButton>
           </div>
         </div>
-        <p className="rail caption acc" aria-hidden>8 RUE DU COQ · PARIS 10</p>
+        <p className="rail caption acc" aria-hidden>8 RUE DU COQ, PARIS 10</p>
       </section>
 
       {/* ---------- pick a sauce ---------- */}
@@ -67,7 +67,7 @@ export default function Home() {
 
       {/* ---------- staff wanted ---------- */}
       <section className="wrap staff">
-        <Poster home role="STAFF WANTED" desc="fry cook · floor · bar. nights, thu to sat. we teach the sauces, you bring the energy." />
+        <Poster home role="STAFF WANTED" desc="fry cook, floor, bar. nights, thu to sat. we teach the sauces, you bring the energy." />
         <figure className="slot crew">
           <img src={img('home-crew.webp')} alt="the crew in black hoodies, one yellow, backs to the camera" loading="lazy" width={1402} height={1122} />
           <figcaption><Link className="btn fill sm" href="/jobs/">SEE THE ROLES</Link></figcaption>

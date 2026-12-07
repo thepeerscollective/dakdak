@@ -24,7 +24,7 @@ function slots() {
 export default function OrderPage() {
   const { lines, add, setQty, total, count, clear } = useCart();
   const [variant, setVariant] = useState<Record<string, 'half' | 'whole'>>({});
-  const [time, setTime] = useState('ASAP');
+  const [time, setTime] = useState('');
   const [times, setTimes] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -47,6 +47,7 @@ export default function OrderPage() {
     e.preventDefault();
     const er: Record<string, string> = {};
     if (!count) er.cart = 'your order is empty. add something from the board.';
+    if (!time) er.time = 'pick a time';
     if (!name.trim()) er.name = 'a name for the bag';
     if (phone.replace(/\D/g, '').length < 8) er.phone = 'we text you when it’s ready';
     setErr(er);
@@ -63,7 +64,7 @@ export default function OrderPage() {
         <div className="board now big paid-board">
           <span className="caption">YOUR NUMBER</span>
           <span className="dot acc glow num">{String(paid.num).padStart(4, '0')}</span>
-          <span className="caption muted">READY AROUND {paid.ready} · WE’LL TEXT {phone.replace(/\d(?=\d{2})/g, '•')}</span>
+          <span className="caption muted">READY AROUND {paid.ready}, WE’LL TEXT {phone.replace(/\d(?=\d{2})/g, '•')}</span>
         </div>
         <ol className="steps" aria-live="polite">
           {STEPS.map((s, i) => (
@@ -117,7 +118,7 @@ export default function OrderPage() {
         ))}
         <Link href="/menu/" className="acc-small">see the full board with photos →</Link>
       </div>
-      {count > 0 && <a className="cart-bar" href="#receipt"><span>{count} item{count > 1 ? 's' : ''} · {euro(total)}</span><span>CHECKOUT ↓</span></a>}
+      {count > 0 && <a className="cart-bar" href="#receipt"><span>{count} item{count > 1 ? 's' : ''}, {euro(total)}</span><span>CHECKOUT ↓</span></a>}
 
       <form id="receipt" className="receipt-cart paper light" onSubmit={pay} noValidate aria-label="your order">
         <div className="rc-head"><span className="caption">YOUR ORDER</span><span className="caption">{count ? `${count} ITEM${count > 1 ? 'S' : ''}` : 'EMPTY'}</span></div>
@@ -128,7 +129,7 @@ export default function OrderPage() {
               <button type="button" className="step" onClick={() => setQty(l.key, l.qty - 1)} aria-label={`one less ${l.name}`}>–</button>
               <span className="q">{l.qty}</span>
               <button type="button" className="step" onClick={() => setQty(l.key, l.qty + 1)} aria-label={`one more ${l.name}`}>+</button>
-              <span className="it">{l.num} {l.name}{l.variant ? ` · ${l.variant}` : ''}</span>
+              <span className="it">{l.num} {l.name}{l.variant ? `, ${l.variant}` : ''}</span>
               <span>{euro(l.price * l.qty)}</span>
             </li>
           ))}
@@ -139,6 +140,7 @@ export default function OrderPage() {
 
         <fieldset style={{ marginTop: 18 }}>
           <legend className="label" style={{ color: 'var(--ink)' }}>pick-up time</legend>
+          {err.time && <span className="err" style={{ color: '#a3150d' }}>{err.time}</span>}
           <div className="chips" role="radiogroup" aria-label="pick-up time">
             {['ASAP', ...times].map((t) => (
               <button type="button" key={t} role="radio" aria-checked={time === t} className="chip ink-chip" onClick={() => setTime(t)}>{t === 'ASAP' ? 'ASAP ~15 MIN' : t}</button>
@@ -147,12 +149,12 @@ export default function OrderPage() {
         </fieldset>
         <div style={{ display: 'grid', gap: 14, marginTop: 18 }}>
           <label className="field"><span className="label" style={{ color: 'var(--ink)' }}>name</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={!!err.name} />{err.name && <span className="err" style={{ color: '#a3150d' }}>{err.name}</span>}</label>
-          <label className="field"><span className="label" style={{ color: 'var(--ink)' }}>phone · we text when it’s ready</span><input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" aria-invalid={!!err.phone} />{err.phone && <span className="err" style={{ color: '#a3150d' }}>{err.phone}</span>}</label>
+          <label className="field"><span className="label" style={{ color: 'var(--ink)' }}>phone: we text when it’s ready</span><input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" aria-invalid={!!err.phone} />{err.phone && <span className="err" style={{ color: '#a3150d' }}>{err.phone}</span>}</label>
           <label className="field"><span className="label" style={{ color: 'var(--ink)' }}>note for the kitchen</span><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="extra pickles, no peanuts" /></label>
         </div>
         <div className="pay-embed">
           <span className="caption">PAYMENT</span>
-          <span className="desc" style={{ color: 'var(--ink)' }}>card · apple pay · google pay. in the real site the provider’s form sits here. this demo doesn’t charge anything.</span>
+          <span className="desc" style={{ color: 'var(--ink)' }}>card, apple pay, google pay. in the real site the provider’s form sits here. this demo doesn’t charge anything.</span>
         </div>
         <button className="btn ink fill block" style={{ marginTop: 16 }}>PAY {euro(total)}</button>
         <p className="desc" style={{ color: 'var(--ink)', fontSize: 13, marginTop: 12 }}>we start frying when you’re 10 minutes away, or straight away for asap. cancel free until then.</p>
